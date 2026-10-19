@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageShell, PageTitle } from "@/components/PageShell";
 import { Skeleton } from "@/components/Skeleton";
-import { categories, exercises, poseFor, unitLabel, viewLabel } from "@/lib/exercises";
+import { categories, exercises, poseFor, restPoseFor, unitLabel, viewLabel } from "@/lib/exercises";
 
 export const metadata: Metadata = {
   title: "All 52 exercises · Qiap",
@@ -46,7 +46,7 @@ export default function ExercisesPage() {
             <ul className="mt-10 grid gap-px border border-hair bg-hair sm:grid-cols-2 lg:grid-cols-3">
               {list.map((e) => (
                 <li key={e.id} className="flex flex-col bg-page p-6 sm:p-8">
-                  <Skeleton pose={poseFor(e)} className="h-[200px] w-auto self-start" />
+                  <Skeleton pose={restPoseFor(e)} activePose={poseFor(e)} className="h-[200px] w-auto self-start" />
                   <h3 className="mt-6 text-[24px] font-medium tracking-[-0.02em]">{e.name}</h3>
                   <p className="tnum mt-1 text-[16px] text-fg-2">Aim for {unitLabel(e)}</p>
                   <p className="mt-4 text-[15px] leading-relaxed text-fg-2">{e.tip}</p>

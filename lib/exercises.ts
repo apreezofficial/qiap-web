@@ -43,4 +43,10 @@ export function poseFor(e: Exercise): Pose {
   return "stand";
 }
 
+/** The resting position shown before the small demonstration moves into [poseFor]. */
+export function restPoseFor(e: Exercise): Pose {
+  if (e.needsFloor) return poseFor(e);
+  return "stand";
+}
+
 export const unitLabel = (e: Exercise) => (e.kind === "hold" ? `${e.target} seconds` : `${e.target} ${e.unit}`);

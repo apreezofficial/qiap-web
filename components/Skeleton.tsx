@@ -37,11 +37,14 @@ const BONES: [keyof Joints, keyof Joints][] = [
 /** Pose-landmark style figure. Paper-white bones, jade (good) / saffron (off) joints. Matches the in-app skeleton overlay. */
 export function Skeleton({
   pose = "stand",
+  activePose,
   bone = "#F4EFE6",
   className = "",
   flag = [],
 }: {
   pose?: Pose;
+  /** The active position to crossfade to, making the illustration demonstrate the exercise. */
+  activePose?: Pose;
   bone?: string;
   className?: string;
   /** joint keys to render as "off form" (saffron) */
@@ -49,29 +52,57 @@ export function Skeleton({
 }) {
   const j = POSES[pose];
   const joints = Object.keys(j) as (keyof Joints)[];
+  const active = activePose && activePose !== pose ? POSES[activePose] : null;
   return (
     <svg viewBox="0 0 200 210" className={className} fill="none" aria-hidden>
-      <g className={`skeleton-motion skeleton-motion-${pose}`}>
-        {BONES.map(([a, b], i) => (
-          <line
-            key={i}
-            x1={j[a][0]} y1={j[a][1]} x2={j[b][0]} y2={j[b][1]}
-            stroke={bone} strokeWidth="4" strokeLinecap="round" opacity="0.92"
+      <PoseFigure pose={j} joints={joints} bone={bone} flag={flag} className={active ? "skeleton-rest" : `skeleton-motion skeleton-motion-${pose}`} />
+      {active && (
+        <PoseFigure
+          pose={active}
+          joints={joints}
+          bone={bone}
+          flag={flag}
+          className={`skeleton-active skeleton-active-${activePose}`}
+        />
+      )}
+    </svg>
+  );
+}
+
+function PoseFigure({
+  pose,
+  joints,
+  bone,
+  flag,
+  className,
+}: {
+  pose: Joints;
+  joints: (keyof Joints)[];
+  bone: string;
+  flag: (keyof Joints)[];
+  className: string;
+}) {
+  return (
+    <g className={className}>
+      {BONES.map(([a, b], i) => (
+        <line
+          key={i}
+          x1={pose[a][0]} y1={pose[a][1]} x2={pose[b][0]} y2={pose[b][1]}
+          stroke={bone} strokeWidth="4" strokeLinecap="round" opacity="0.92"
+        />
+      ))}
+      <circle cx={pose.head[0]} cy={pose.head[1]} r="13" stroke={bone} strokeWidth="4" />
+      <line x1={pose.head[0]} y1={pose.head[1] + 13} x2={pose.neck[0]} y2={pose.neck[1]} stroke={bone} strokeWidth="4" strokeLinecap="round" />
+      {joints
+        .filter((k) => k !== "head" && k !== "neck")
+        .map((k) => (
+          <circle
+            key={k}
+            cx={pose[k][0]} cy={pose[k][1]} r="5.5"
+            fill={flag.includes(k) ? "#F5B83D" : "#34C38F"}
+            stroke="#0D0D0F" strokeWidth="1.5"
           />
         ))}
-        <circle cx={j.head[0]} cy={j.head[1]} r="13" stroke={bone} strokeWidth="4" />
-        <line x1={j.head[0]} y1={j.head[1] + 13} x2={j.neck[0]} y2={j.neck[1]} stroke={bone} strokeWidth="4" strokeLinecap="round" />
-        {joints
-          .filter((k) => k !== "head" && k !== "neck")
-          .map((k) => (
-            <circle
-              key={k}
-              cx={j[k][0]} cy={j[k][1]} r="5.5"
-              fill={flag.includes(k) ? "#F5B83D" : "#34C38F"}
-              stroke="#0D0D0F" strokeWidth="1.5"
-            />
-          ))}
-      </g>
-    </svg>
+    </g>
   );
 }

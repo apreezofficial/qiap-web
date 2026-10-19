@@ -334,6 +334,13 @@ details.q[open] .q-plus {
   transform-origin: center center;
   animation-name: skeleton-plank;
 }
+.skeleton-rest,
+.skeleton-active {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.skeleton-rest { animation: skeleton-rest 3s ease-in-out infinite; }
+.skeleton-active { animation: skeleton-active 3s ease-in-out infinite; }
 @keyframes skeleton-breathe {
   0%, 100% { transform: translateY(0) scale(1); }
   50% { transform: translateY(-3px) scale(1.015, 0.985); }
@@ -350,10 +357,20 @@ details.q[open] .q-plus {
   0%, 100% { transform: translateX(0); }
   50% { transform: translateX(7px); }
 }
+@keyframes skeleton-rest {
+  0%, 18%, 64%, 100% { opacity: 1; }
+  40%, 54% { opacity: 0; }
+}
+@keyframes skeleton-active {
+  0%, 18%, 64%, 100% { opacity: 0; }
+  40%, 54% { opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand-preloader { display: none; animation: none; }
   .brand-preloader * { animation: none; }
   .skeleton-motion { animation: none; }
+  .skeleton-rest { opacity: 1; animation: none; }
+  .skeleton-active { opacity: 0; animation: none; }
 }
 
 /* Always available, solid floating nav. Narrow gently as the page starts moving. */
