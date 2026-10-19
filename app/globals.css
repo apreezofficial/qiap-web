@@ -314,9 +314,46 @@ details.q[open] .q-plus {
   86% { border-radius: 0 0 35% 12%; }
   100% { transform: translateY(-110%); border-radius: 0 0 35% 35%; visibility: hidden; }
 }
+
+/* Every exercise illustration demonstrates motion; the pose family keeps the movement readable. */
+.skeleton-motion {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  will-change: transform;
+  animation: skeleton-breathe 2.8s ease-in-out infinite;
+}
+.skeleton-motion-squat {
+  transform-origin: center bottom;
+  animation-name: skeleton-squat;
+}
+.skeleton-motion-arms-up {
+  transform-origin: center bottom;
+  animation-name: skeleton-reach;
+}
+.skeleton-motion-plank {
+  transform-origin: center center;
+  animation-name: skeleton-plank;
+}
+@keyframes skeleton-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.015, 0.985); }
+}
+@keyframes skeleton-squat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  48%, 58% { transform: translateY(13px) scale(0.96, 0.9); }
+}
+@keyframes skeleton-reach {
+  0%, 100% { transform: translateY(3px) scale(0.98, 0.98); }
+  45%, 62% { transform: translateY(-7px) scale(1.02, 0.96); }
+}
+@keyframes skeleton-plank {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(7px); }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand-preloader { display: none; animation: none; }
   .brand-preloader * { animation: none; }
+  .skeleton-motion { animation: none; }
 }
 
 /* Always available, solid floating nav. Narrow gently as the page starts moving. */

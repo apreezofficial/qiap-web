@@ -51,25 +51,27 @@ export function Skeleton({
   const joints = Object.keys(j) as (keyof Joints)[];
   return (
     <svg viewBox="0 0 200 210" className={className} fill="none" aria-hidden>
-      {BONES.map(([a, b], i) => (
-        <line
-          key={i}
-          x1={j[a][0]} y1={j[a][1]} x2={j[b][0]} y2={j[b][1]}
-          stroke={bone} strokeWidth="4" strokeLinecap="round" opacity="0.92"
-        />
-      ))}
-      <circle cx={j.head[0]} cy={j.head[1]} r="13" stroke={bone} strokeWidth="4" />
-      <line x1={j.head[0]} y1={j.head[1] + 13} x2={j.neck[0]} y2={j.neck[1]} stroke={bone} strokeWidth="4" strokeLinecap="round" />
-      {joints
-        .filter((k) => k !== "head" && k !== "neck")
-        .map((k) => (
-          <circle
-            key={k}
-            cx={j[k][0]} cy={j[k][1]} r="5.5"
-            fill={flag.includes(k) ? "#F5B83D" : "#34C38F"}
-            stroke="#0D0D0F" strokeWidth="1.5"
+      <g className={`skeleton-motion skeleton-motion-${pose}`}>
+        {BONES.map(([a, b], i) => (
+          <line
+            key={i}
+            x1={j[a][0]} y1={j[a][1]} x2={j[b][0]} y2={j[b][1]}
+            stroke={bone} strokeWidth="4" strokeLinecap="round" opacity="0.92"
           />
         ))}
+        <circle cx={j.head[0]} cy={j.head[1]} r="13" stroke={bone} strokeWidth="4" />
+        <line x1={j.head[0]} y1={j.head[1] + 13} x2={j.neck[0]} y2={j.neck[1]} stroke={bone} strokeWidth="4" strokeLinecap="round" />
+        {joints
+          .filter((k) => k !== "head" && k !== "neck")
+          .map((k) => (
+            <circle
+              key={k}
+              cx={j[k][0]} cy={j[k][1]} r="5.5"
+              fill={flag.includes(k) ? "#F5B83D" : "#34C38F"}
+              stroke="#0D0D0F" strokeWidth="1.5"
+            />
+          ))}
+      </g>
     </svg>
   );
 }
