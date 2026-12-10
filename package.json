@@ -6,6 +6,7 @@
     "dev": "node scripts/gen-exercises.mjs && next dev",
     "build": "node scripts/gen-exercises.mjs && next build",
     "start": "next start",
+    "test": "node --test tests/",
     "typecheck": "node scripts/gen-exercises.mjs && tsc --noEmit",
     "gen:exercises": "node scripts/gen-exercises.mjs",
     "start:static": "node scripts/serve.mjs",

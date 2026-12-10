@@ -22,7 +22,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}.brand-preloader{display:none!important}`}</style>

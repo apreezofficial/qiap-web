@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "Qiap runs entirely on your phone. No account, no ads, no analytics, and no internet permission.",
 };
 
-const UPDATED = "7 October 2026";
+const UPDATED = "10 December 2026";
 
 const sections: { title: string; body: string[] }[] = [
   {
@@ -18,19 +18,19 @@ const sections: { title: string; body: string[] }[] = [
   {
     title: "The camera",
     body: [
-      "Qiap uses the front camera to see your body position and count your reps. This happens on your phone. Camera frames are analysed and thrown away. They are not saved and not sent anywhere.",
+      "Qiap uses your selected front or rear camera to see your body position and count your reps. This happens on your phone. Camera frames are analysed and thrown away. They are not saved and not sent anywhere.",
     ],
   },
   {
     title: "Video proof (optional)",
     body: [
-      "If you turn on video proof for an alarm, Qiap records your workout to a video file in the app's private storage on your phone. It is off by default and has no sound. You choose how long it is kept (7, 14 or 30 days, 14 by default) and then Qiap deletes it. Other apps cannot read it. It is only shared if you tap Share and pick where it goes.",
+      "If you turn on video proof for an alarm, Qiap keeps up to the latest minute of your workout in two video clips in the app's private storage on your phone. It is off by default and has no sound. You choose how long it is kept (7, 14 or 30 days, 14 by default) and then Qiap deletes it. Other apps cannot read it. It is only shared if you tap Share and pick where it goes.",
     ],
   },
   {
     title: "What is stored on your phone",
     body: [
-      "Your alarms and settings, a history of which mornings you finished (date, exercise, reps, time taken), and any video proofs you chose to record. All of it stays in the app's private storage and is removed when you uninstall Qiap. Android backup is switched off for the app, so it is not copied to your Google account either.",
+      "Your alarms and settings, a history of which mornings you finished (date, exercise, reps, time taken), used to adjust future targets only if you enable adaptive difficulty, and any video proofs you chose to record. All of it stays in the app's private storage and is removed when you uninstall Qiap. Android backup is switched off for the app, so it is not copied to your Google account either.",
     ],
   },
   {
